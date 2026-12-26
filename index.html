@@ -1,0 +1,132 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px 16px;
+            background-color: linen;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            max-width: 100%;
+            margin: 0 0 24px;
+            color: rgb(74, 8, 104);
+            text-align: center;
+            font-size: clamp(1.6rem, 6vw, 2.4rem);
+            line-height: 1.2;
+        }
+
+        #prompt {
+            width: min(100%, 480px);
+            min-height: 110px;
+            padding: 14px 16px;
+            border: 2px solid transparent;
+            outline: none;
+            resize: vertical;
+            background-color: #f3f3f3;
+            border-radius: 10px;
+            font: inherit;
+            font-size: 1rem;
+            transition: border 0.3s, box-shadow 0.3s, background-color 0.3s;
+        }
+
+        #prompt:hover,
+        #prompt:focus {
+            border-color: #4a9dec;
+            box-shadow: 0 0 0 5px rgb(74 157 236 / 20%);
+            background-color: white;
+        }
+
+        button {
+            width: min(100%, 180px);
+            min-height: 44px;
+            margin-top: 16px;
+            padding: 8px 20px;
+            border: 1px solid #8e1fb0;
+            border-radius: 45px;
+            cursor: pointer;
+            background: white;
+            color: #4a0868;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        button:hover,
+        button:focus-visible {
+            background: #9829d4;
+            color: white;
+        }
+
+        #error,
+        #answer {
+            width: min(100%, 600px);
+            overflow-wrap: anywhere;
+            text-align: center;
+        }
+
+        #answer {
+            margin-top: 24px;
+            color: #222;
+            font-size: clamp(1rem, 4vw, 1.35rem);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                justify-content: flex-start;
+                padding-top: 15vh;
+            }
+
+            h1 { margin-bottom: 20px; }
+            #prompt { min-height: 120px; }
+            button { width: 100%; }
+        }
+
+    </style>
+</head>
+<body>
+    <h1>The AI for Problem Solvers</h1>
+    <textarea id="prompt" placeholder="Type your question here..." aria-label="Your question"></textarea>
+    <button onclick="ask()">Generate</button>
+    <p id="error"></p>
+    <div id="answer"></div>
+    <script>
+            
+            async function ask(){
+            console.log("Ask function called");
+            document.getElementById('answer').innerHTML = "Thinking...";
+            const response = await fetch('/ai',{
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    prompt: document.getElementById('prompt').value
+                })
+            });
+            const data = await response.json();
+            document.getElementById('answer').innerHTML = data.answer;
+          }
+            
+
+            
+          
+    </script>
+</body>
+</html>
